@@ -1,4 +1,4 @@
-# platform-mcp
+# platform-mcp (installed as `vitruvai-mcp`)
 
 One MCP connector for the whole product line. It serves the platform's tools, Meridian's and Rickover's from a single
 binary, built per operating system and CPU.
@@ -15,9 +15,9 @@ tools use it. Meridian's own `meridian_contexts` is not offered here.
 ## Use
 
 ```bash
-platform-mcp install            # add it to Claude Code, Claude Desktop, Cursor and VS Code
-platform-mcp install --remove
-platform-mcp serve              # the default
+vitruvai-mcp install            # add it to Claude Code, Claude Desktop, Cursor and VS Code
+vitruvai-mcp install --remove
+vitruvai-mcp serve              # the default
 ```
 
 | Variable            | Meaning                                                              |

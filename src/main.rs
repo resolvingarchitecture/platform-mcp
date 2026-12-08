@@ -1,4 +1,4 @@
-//! `platform-mcp`: one MCP connector for the whole product line. Stdio toward the agent; authenticated HTTPS toward each app.
+//! `vitruvai-mcp` (the `platform-mcp` crate): one MCP connector for the whole product line. Stdio toward the agent; authenticated HTTPS toward each app.
 
 mod host;
 mod platform_tools;
@@ -10,10 +10,10 @@ use rickover_mcp::RickoverTools;
 use rmcp::{ServiceExt, transport::stdio};
 
 /// The name the agents' configuration files list this connector under.
-const SERVER_NAME: &str = "platform-mcp";
+const SERVER_NAME: &str = "vitruvai-mcp";
 
 #[derive(Parser)]
-#[command(name = "platform-mcp", version, about = "One connector for the platform, Meridian and Rickover (MCP server and CLI)")]
+#[command(name = "vitruvai-mcp", version, about = "One connector for the platform, Meridian and Rickover (MCP server and CLI)")]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -24,7 +24,7 @@ enum Command {
     /// Run the MCP server on stdio (the default).
     Serve,
     /// Add this connector to the MCP configuration of the coding agents found on this machine (Claude Code, Claude Desktop,
-    /// Cursor, VS Code). Only the `platform-mcp` entry is changed; the original file is saved once.
+    /// Cursor, VS Code). Only the `vitruvai-mcp` entry is changed; the original file is saved once.
     Install {
         /// Set up only this agent: claude-code, claude-desktop, cursor or vscode.
         #[arg(long)]

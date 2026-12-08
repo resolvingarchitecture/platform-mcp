@@ -47,7 +47,7 @@ pub fn owner(name: &str) -> Option<&'static str> {
 impl ServerHandler for Host {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(Implementation::new("platform-mcp", env!("CARGO_PKG_VERSION")))
+            .with_server_info(Implementation::new("vitruvai-mcp", env!("CARGO_PKG_VERSION")))
             .with_instructions(format!(
                 "One connector for the whole product line. Start with `platform_contexts`: the user chooses a context, or creates one, \
                  before anything else runs. Then use the app's tools: `meridian_*` captures and reviews the architecture, \

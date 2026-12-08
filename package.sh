@@ -16,13 +16,13 @@ case "$(uname -m)" in
 esac
 
 cargo build --release
-./target/release/platform-mcp --version | grep -q "${VERSION}"
+./target/release/vitruvai-mcp --version | grep -q "${VERSION}"
 
-NAME="platform-mcp-${VERSION}-${OS}-${ARCH}"
+NAME="vitruvai-mcp-${VERSION}-${OS}-${ARCH}"
 STAGE="dist/${NAME}"
 rm -rf "${STAGE}" "dist/${NAME}.tar.gz"
 mkdir -p "${STAGE}"
-cp target/release/platform-mcp LICENSE README.md "${STAGE}/"
+cp target/release/vitruvai-mcp LICENSE README.md "${STAGE}/"
 tar -C dist -czf "dist/${NAME}.tar.gz" "${NAME}"
 rm -rf "${STAGE}"
 (cd dist && sha256sum "${NAME}.tar.gz")
