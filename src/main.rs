@@ -51,7 +51,15 @@ async fn main() -> Result<()> {
     }
 }
 
-/// The key the user's account issued: the platform's own variable, else Meridian's, else the one `meridian_setup` saved.
+/// The key file `meridian-mcp-prod.sh` reads (`MERIDIAN_API_KEY_FILE` overrides it), so the key need not sit in an agent's config.
+fn key_from_file() -> Option<String> {
+    let path = std::env::var_os("MERIDIAN_API_KEY_FILE")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| std::path::Path::new(&h).join(".config/meridian/api-key")))?;
+    std::fs::read_to_string(path).ok().map(|k| k.trim().to_owned()).filter(|k| !k.is_empty())
+}
+
+/// The key the user's account issued: the platform's own variable, else Meridian's (or its key file), else the one `meridian_setup` saved.
 fn api_key(config: &Config, store: &Store) -> Option<String> {
     ["PLATFORM_API_KEY", "MERIDIAN_API_KEY"]
         .iter()
@@ -61,7 +69,10 @@ fn api_key(config: &Config, store: &Store) -> Option<String> {
 }
 
 async fn serve() -> Result<()> {
-    let config = Config::from_env()?;
+    let mut config = Config::from_env()?;
+    if config.api_key.is_none() {
+        config.api_key = key_from_file();
+    }
     let store = Store::open(&config.api_url);
     let key = api_key(&config, &store);
     let platform_url = std::env::var("PLATFORM_API_URL").unwrap_or_else(|_| platform_tools::DEFAULT_API_URL.to_string());

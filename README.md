@@ -22,7 +22,7 @@ vitruvai-mcp serve              # the default
 
 | Variable            | Meaning                                                              |
 |---------------------|----------------------------------------------------------------------|
-| `PLATFORM_API_KEY`  | the user's API key; else `MERIDIAN_API_KEY`, else the one saved by `meridian_setup` |
+| `PLATFORM_API_KEY`  | the user's API key; else `MERIDIAN_API_KEY`, else the file `~/.config/meridian/api-key` (`MERIDIAN_API_KEY_FILE`), else the one saved by `meridian_setup` |
 | `PLATFORM_API_URL`  | default `https://resolvingarchitecture.io/apps/platform/api`         |
 | `RICKOVER_API_URL`  | default `https://resolvingarchitecture.io/apps/rickover/api`         |
 | `MERIDIAN_API_URL`  | default `https://resolvingarchitecture.io/apps/meridian/api`         |
