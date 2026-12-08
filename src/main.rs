@@ -45,7 +45,7 @@ async fn main() -> Result<()> {
         Command::Install { agent, dry_run, remove } => {
             let command = std::env::current_exe()?.canonicalize()?;
             let reports = install::run_as(SERVER_NAME, &install::Env::current()?, &command, agent.as_deref(), remove, dry_run)?;
-            print!("{}", install::describe(&reports, remove, dry_run));
+            print!("{}", install::describe_as("VitruvAI", &reports, remove, dry_run));
             Ok(())
         }
     }
