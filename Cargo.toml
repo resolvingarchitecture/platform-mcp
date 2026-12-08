@@ -1,0 +1,25 @@
+[package]
+name = "platform-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "One MCP connector for the whole product line: the platform's tools, Meridian's and Rickover's"
+license = "MIT"
+repository = "https://github.com/resolvingarchitecture/platform-mcp"
+
+[dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.7", features = ["derive"] }
+meridian-mcp = { path = "../../meridian/meridian-mcp" }
+rickover-mcp = { path = "../../rickover/rickover-mcp" }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+rmcp = { version = "3.10.0", features = ["server", "transport-io"] }
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "net"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,4 @@
+# backup.exclude: paths left out of the Platform backup (read by ../backup.sh).
+# One tar pattern per line, relative to this project.
+target
+dist
