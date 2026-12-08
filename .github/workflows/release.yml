@@ -5,8 +5,7 @@ name: release
 # the packages and SHA256SUMS to a GitHub release. marketing/publish-vitruvai-mcp.sh publishes the downloaded packages.
 #
 # The host depends on the app libraries by path (../../meridian/meridian-mcp, ../../rickover/rickover-mcp), so the three
-# repositories are checked out side by side. The two library repositories are private: the secret RA_REPOS_TOKEN must be a
-# token that can read them (a fine-grained personal access token with Contents: read on both).
+# repositories are checked out side by side; all three are public, so no token is needed.
 
 on:
   workflow_dispatch:
@@ -36,9 +35,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: platform/platform-mcp }
       - uses: actions/checkout@v4
-        with: { repository: resolvingarchitecture/meridian-mcp, path: meridian/meridian-mcp, token: "${{ secrets.RA_REPOS_TOKEN }}" }
+        with: { repository: resolvingarchitecture/meridian-mcp, path: meridian/meridian-mcp }
       - uses: actions/checkout@v4
-        with: { repository: resolvingarchitecture/rickover-mcp, path: rickover/rickover-mcp, token: "${{ secrets.RA_REPOS_TOKEN }}" }
+        with: { repository: resolvingarchitecture/rickover-mcp, path: rickover/rickover-mcp }
 
       - uses: dtolnay/rust-toolchain@stable
         with:
