@@ -16,7 +16,7 @@ case "$(uname -m)" in
 esac
 
 cargo build --release
-./target/release/vitruvai-mcp --version | grep -q "${VERSION}"
+python3 packaging/smoke.py target/release/vitruvai-mcp "${VERSION}"
 
 NAME="vitruvai-mcp-${VERSION}-${OS}-${ARCH}"
 STAGE="dist/${NAME}"
